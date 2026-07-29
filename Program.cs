@@ -1,144 +1,116 @@
-﻿
+﻿using System.Text;
+
 namespace ConsoleApp
 {
     internal class Program
     {
              static void Main(string[] args)
         {
+            // part1
             // q1
                 Console.WriteLine("q1");
 
-
-            int pages = 464; 
-            bool isAvailable = true;
-
-            if(pages > 300 && isAvailable)
-            {
-                Console.WriteLine("You can borrow this book");
-            }
-
+                string title = "clean code";
+                string upperTitle = title.ToUpper();
+                Console.WriteLine(title);
+                Console.WriteLine(upperTitle.ToUpper());
+       
            // ================== end q1 ==================
 
            // q2
-            Console.WriteLine("q2");
+                Console.WriteLine("q2");
 
-           string title = "Refactoring";
+                string title1 = "Clean Code";
+                string title2 = "Clean Code";
 
-           switch(title)
-           {
-                case "Refactoring":
-                    Console.WriteLine("Nice pick!");
-                    break;
-                case "Clean Code":
-                    Console.WriteLine("Great choice!");
-                    break;
-                default:
-                    Console.WriteLine("Never heard of it");
-                    break;
-           }
-           // ================== end q2 ==================
+                Console.WriteLine(object.ReferenceEquals(title1, title2));
 
-           // q3
+
+           // ================== end q2 ==================     
+           // ================== end part1 ==================  
+
+           // part2
+           // q3  
+
            Console.WriteLine("q3");
-           // int pages = 464;
 
-            string sizeLabel = pages > 300 ? "Long Book" : "Short Book";
 
-            Console.WriteLine(sizeLabel);
+            StringBuilder sb = new StringBuilder();
 
-           // ================== end q3 ==================
+            sb.Append("Book List");
+            sb.Append(" - Updated");
 
-           // q4
-              Console.WriteLine("q4");
-           string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
+            Console.WriteLine(sb);
 
-           for(int i = 0; i < books.Length; i++)
-           {
-                Console.WriteLine($" {i + 1}. {books[i]}.");
-           }
+            // ================== end q3 ==================
+
+            // q4
+            Console.WriteLine("q4");
+
+            sb.Replace("Book List", "Library");
+
+            Console.WriteLine(sb);
 
             // ================== end q4 ==================
+            // ================== end part2 ==================
 
+            // part3
             // q5
             Console.WriteLine("q5");
-            int q5I = 0;
-            while (q5I < books.Length)
-            {
-             Console.WriteLine($" {q5I + 1}. {books[q5I]}.");
 
-             q5I++;
-            }
+            string titleQ5 = "Clean Code";
+            int pages = 464;
+
+            string resultQ5 = "Book: " + titleQ5 + ", Pages: " + pages;
+
+            Console.WriteLine(resultQ5);
 
             // ================== end q5 ==================
 
+
             // q6
             Console.WriteLine("q6");
-            int q6I = 0;
-            do
-            {
-            Console.WriteLine("Checking book...");
-            q6I++;
-            } while (q6I < 3);
+
+            string resultQ6 = $"Book: {titleQ5}, Pages: {pages}";
+
+            Console.WriteLine(resultQ6);
             // ================== end q6 ==================
 
             // q7
             Console.WriteLine("q7");
-            foreach (string book in books)
-            {
-                Console.WriteLine(book);
-            }
+
+            string resultQ7 = string.Format("Book: {0}, Pages: {1}", titleQ5, pages);
+
+            Console.WriteLine(resultQ7);
             // ================== end q7 ==================
+            // ================== end part3 ==================  
 
+
+            // part4
             // q8
+
             Console.WriteLine("q8");
-            for (int i = 0; i < books.Length; i++)
-            {
 
-               Console.WriteLine(books[i]);
+            int? pagesQ8 = null;
 
-                if (books[i] == "Refactoring") break;
-                
-            }
+            Console.WriteLine(pagesQ8 ?? 0);
 
             // ================== end q8 ==================
 
             // q9
             Console.WriteLine("q9");
 
-            foreach (string book in books)
-            {
-                if (book == "The Pragmatic Programmer") continue;
+            string? author = null;
 
-                Console.WriteLine(book);
-            }
+            Console.WriteLine(author?.Length);
 
             // ================== end q9 ==================
-
-            // q10
-            Console.WriteLine("q10");
-
-            PrintFirstBook();
-
-            // ================== end q10 ==================
+            // ================= end part4 ==================
 
 
-
-
-
+    
 
         }
-
-       static void PrintFirstBook()
-            {
-             string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
-
-             if (books.Length == 0)
-             {
-                return;
-             }
-
-             Console.WriteLine(books[0]);
-    }
     
     }
 
