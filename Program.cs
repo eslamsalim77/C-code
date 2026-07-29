@@ -1,100 +1,145 @@
-﻿using System;
-using System.Text;
-
+﻿
 namespace ConsoleApp
 {
     internal class Program
     {
-        static void Main(string[] args)
-        {   
-            
-            #region Questions
+             static void Main(string[] args)
+        {
+            // q1
+                Console.WriteLine("q1");
 
 
-            // Q1
-            // create object from Book class
+            int pages = 464; 
+            bool isAvailable = true;
 
-            Book myBook = new Book();
-            myBook.Title = "C# Basics";
-            myBook.Pages = 464;
-
-            object book = myBook;
-
-            Console.WriteLine(book);
-
-            // Q2
-            // object methods
-            Console.WriteLine(book.ToString());
-            Console.WriteLine(book.Equals(book));
-            Console.WriteLine(book.GetHashCode());
-            Console.WriteLine(book.GetType());
-
-            // Q3
-         
-            int pages = 464;
-            Console.WriteLine(pages);
-
-            // exception handling
-            try
+            if(pages > 300 && isAvailable)
             {
-                int result = 0; // 10 / 0 >>>>>> call error line and cannot divide by zero
-                Console.WriteLine(result);
-            }
-            catch (DivideByZeroException)
-            {
-                Console.WriteLine("Cannot divide by zero");
-            }
-            finally
-            {
-                Console.WriteLine("Done");
+                Console.WriteLine("You can borrow this book");
             }
 
-            int bookPages = 300;
-            double pagesDouble = bookPages;
-            Console.WriteLine(pagesDouble);
+           // ================== end q1 ==================
 
-            // Q4
-            double price = 49.99;
-            int newPrice = (int)price;
-            Console.WriteLine(newPrice);
+           // q2
+            Console.WriteLine("q2");
 
-            // Q5
-            string pagesText = "464";
-            int pagesNumber = Convert.ToInt32(pagesText);
-            Console.WriteLine(pagesNumber);
+           string title = "Refactoring";
 
-            // Q6
-            // Parse
-            string yearText = "2023";
-            int year = int.Parse(yearText);
-            Console.WriteLine(year);
+           switch(title)
+           {
+                case "Refactoring":
+                    Console.WriteLine("Nice pick!");
+                    break;
+                case "Clean Code":
+                    Console.WriteLine("Great choice!");
+                    break;
+                default:
+                    Console.WriteLine("Never heard of it");
+                    break;
+           }
+           // ================== end q2 ==================
 
-            string badText = "abc";
+           // q3
+           Console.WriteLine("q3");
+           // int pages = 464;
 
-            if (int.TryParse(badText, out int number))
+            string sizeLabel = pages > 300 ? "Long Book" : "Short Book";
+
+            Console.WriteLine(sizeLabel);
+
+           // ================== end q3 ==================
+
+           // q4
+              Console.WriteLine("q4");
+           string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
+
+           for(int i = 0; i < books.Length; i++)
+           {
+                Console.WriteLine($" {i + 1}. {books[i]}.");
+           }
+
+            // ================== end q4 ==================
+
+            // q5
+            Console.WriteLine("q5");
+            int q5I = 0;
+            while (q5I < books.Length)
             {
-                Console.WriteLine(number);
+             Console.WriteLine($" {q5I + 1}. {books[q5I]}.");
+
+             q5I++;
             }
-            else
+
+            // ================== end q5 ==================
+
+            // q6
+            Console.WriteLine("q6");
+            int q6I = 0;
+            do
             {
-                Console.WriteLine("Invalid number");
+            Console.WriteLine("Checking book...");
+            q6I++;
+            } while (q6I < 3);
+            // ================== end q6 ==================
+
+            // q7
+            Console.WriteLine("q7");
+            foreach (string book in books)
+            {
+                Console.WriteLine(book);
+            }
+            // ================== end q7 ==================
+
+            // q8
+            Console.WriteLine("q8");
+            for (int i = 0; i < books.Length; i++)
+            {
+
+               Console.WriteLine(books[i]);
+
+                if (books[i] == "Refactoring") break;
+                
             }
 
-            // Q7
-            int totalPages = 464;
-            string pagesString = totalPages.ToString();
+            // ================== end q8 ==================
 
-            Console.WriteLine(pagesString);
+            // q9
+            Console.WriteLine("q9");
 
-            Console.WriteLine(pagesString.GetType());
+            foreach (string book in books)
+            {
+                if (book == "The Pragmatic Programmer") continue;
 
-            #endregion
+                Console.WriteLine(book);
+            }
+
+            // ================== end q9 ==================
+
+            // q10
+            Console.WriteLine("q10");
+
+            PrintFirstBook();
+
+            // ================== end q10 ==================
+
+
+
+
+
+
         }
+
+       static void PrintFirstBook()
+            {
+             string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
+
+             if (books.Length == 0)
+             {
+                return;
+             }
+
+             Console.WriteLine(books[0]);
+    }
+    
     }
 
-    class Book
-    {
-        public string Title { get; set; }
-        public int Pages { get; set; }
-    }
 }

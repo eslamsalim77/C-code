@@ -26,3 +26,18 @@
 /Users/smz/Desktop/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.pdb
 /Users/smz/Desktop/ConsoleApp1/obj/Debug/net10.0/ConsoleApp1.genruntimeconfig.cache
 /Users/smz/Desktop/ConsoleApp1/obj/Debug/net10.0/ref/ConsoleApp1.dll
+/Users/smz/Documents/GitHub/C# code/bin/Debug/net10.0/ConsoleApp1
+/Users/smz/Documents/GitHub/C# code/bin/Debug/net10.0/ConsoleApp1.deps.json
+/Users/smz/Documents/GitHub/C# code/bin/Debug/net10.0/ConsoleApp1.runtimeconfig.json
+/Users/smz/Documents/GitHub/C# code/bin/Debug/net10.0/ConsoleApp1.dll
+/Users/smz/Documents/GitHub/C# code/bin/Debug/net10.0/ConsoleApp1.pdb
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.AssemblyInfoInputs.cache
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.AssemblyInfo.cs
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.csproj.CoreCompileInputs.cache
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.sourcelink.json
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.dll
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/refint/ConsoleApp1.dll
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.pdb
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ConsoleApp1.genruntimeconfig.cache
+/Users/smz/Documents/GitHub/C# code/obj/Debug/net10.0/ref/ConsoleApp1.dll
