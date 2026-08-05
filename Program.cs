@@ -6,112 +6,144 @@ namespace ConsoleApp
     {
              static void Main(string[] args)
         {
-            // part1
-            // q1
-                Console.WriteLine("q1");
-
-                string title = "clean code";
-                string upperTitle = title.ToUpper();
-                Console.WriteLine(title);
-                Console.WriteLine(upperTitle.ToUpper());
-       
-           // ================== end q1 ==================
-
-           // q2
-                Console.WriteLine("q2");
-
-                string title1 = "Clean Code";
-                string title2 = "Clean Code";
-
-                Console.WriteLine(object.ReferenceEquals(title1, title2));
-
-
-           // ================== end q2 ==================     
-           // ================== end part1 ==================  
-
-           // part2
-           // q3  
-
-           Console.WriteLine("q3");
-
-
-            StringBuilder sb = new StringBuilder();
-
-            sb.Append("Book List");
-            sb.Append(" - Updated");
-
-            Console.WriteLine(sb);
-
-            // ================== end q3 ==================
-
-            // q4
-            Console.WriteLine("q4");
-
-            sb.Replace("Book List", "Library");
-
-            Console.WriteLine(sb);
-
-            // ================== end q4 ==================
-            // ================== end part2 ==================
-
-            // part3
-            // q5
-            Console.WriteLine("q5");
-
-            string titleQ5 = "Clean Code";
-            int pages = 464;
-
-            string resultQ5 = "Book: " + titleQ5 + ", Pages: " + pages;
-
-            Console.WriteLine(resultQ5);
-
-            // ================== end q5 ==================
-
-
-            // q6
-            Console.WriteLine("q6");
-
-            string resultQ6 = $"Book: {titleQ5}, Pages: {pages}";
-
-            Console.WriteLine(resultQ6);
-            // ================== end q6 ==================
-
-            // q7
-            Console.WriteLine("q7");
-
-            string resultQ7 = string.Format("Book: {0}, Pages: {1}", titleQ5, pages);
-
-            Console.WriteLine(resultQ7);
-            // ================== end q7 ==================
-            // ================== end part3 ==================  
-
-
+            // assignment 4
             // part4
             // q8
+            int? pages = null;
 
-            Console.WriteLine("q8");
+            Console.WriteLine("Pages: " + (pages ?? 0));
 
-            int? pagesQ8 = null;
-
-            Console.WriteLine(pagesQ8 ?? 0);
-
-            // ================== end q8 ==================
+            Console.WriteLine("--------------------------------");
 
             // q9
-            Console.WriteLine("q9");
-
             string? author = null;
 
-            Console.WriteLine(author?.Length);
+            Console.WriteLine("Author Length: " + author?.Length);
 
-            // ================== end q9 ==================
-            // ================= end part4 ==================
+            Console.WriteLine("--------------------------------");
+
+            // q10
+            PrintWelcomeMessage();
+
+            Console.WriteLine("--------------------------------");
+
+            // q11
+            PrintBookTitle("Clean Code");
+
+            Console.WriteLine("--------------------------------");
 
 
-    
+
+
+
+        // assignment 5 
+         Book book = new Book();
+
+        //q1
+
+            // Compile time Error
+            // Console.WriteLine(book.password);
+            // Because it is a private variable, it cannot be used outside its own class
+
+        //q2
+          Console.WriteLine(book.copiesInStock);
+
+          Console.WriteLine("----------------");  
+
+        //q3
+            book.Title = "Clean Code";
+            Console.WriteLine(book.Title);
+
+            Console.WriteLine("----------------");
+
+            
+        //q4
+            book.Genre = Genre.Science;
+            Console.WriteLine(book.Genre);
+
+            Console.WriteLine("----------------");
+
+        //q5
+            Console.WriteLine((int)Genre.Fiction);
+            Console.WriteLine((int)Genre.NonFiction);
+            Console.WriteLine((int)Genre.Science);
+
+            Console.WriteLine("----------------");
+
+
+        //q6
+            int genreNumber = 1;
+            Genre genre = (Genre)genreNumber;
+            Console.WriteLine(genre);
+
+            Console.WriteLine("----------------");
+
+        //q7
+            Genre myGenre = Genre.Fiction;
+            string genreString = myGenre.ToString();
+            Console.WriteLine(genreString);
+
+            Console.WriteLine("----------------");
+
+
+        //q8
+            string genreText = "Science";
+            Genre parsedGenre = (Genre)Enum.Parse(typeof(Genre), genreText);
+            Console.WriteLine(parsedGenre);
+
+            Console.WriteLine("----------------");
+
+        // q9
+            string invalidGenre = "Mystery";
+
+            if (Enum.TryParse(invalidGenre, out Genre result))
+            {
+                Console.WriteLine(result);
+            }
+            else
+            {
+                Console.WriteLine("Unknown genre");
+            }                
 
         }
-    
+
+        // q10
+        static void PrintWelcomeMessage()
+        {
+            Console.WriteLine("Welcome to the Library!");
+        }
+
+        // q11
+        static void PrintBookTitle(string title)
+        {
+            Console.WriteLine("Book title: " + title);
+        }
+
+
+    }
+
+
+       enum Genre
+    {
+        Fiction,
+        NonFiction,
+        Science
+    }
+
+    class Book
+    {
+        // Q1
+        private string password = "secret";
+
+        // Q2
+        internal int copiesInStock = 5;
+
+        // Q3
+        public string Title;
+
+        // Q4
+        public Genre Genre { get; set; }
+
     }
 
 }
