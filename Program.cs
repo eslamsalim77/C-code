@@ -1,149 +1,83 @@
-﻿using System.Text;
+﻿using System;
 
 namespace ConsoleApp
 {
+    /*
+    // Part1
+
+    // q1
+    a) What is the difference between a class and a struct?
+    - A class is a reference type allocated on the heap
+      supports inheritance and defaults to null
+    - A struct is a value type allocated on the stack
+      does not support inheritance and stores data directly.
+
+    b) Why are classes more suitable than structs for large applications?
+    - Classes support core OOP principles like inheritance and polymorphism.
+    - Reference passing avoids expensive memory copying of large data structures.
+
+    // q2
+    a) Which class is the parent class?
+    - base class
+
+    b) Which class is the child class?
+    - derived class
+
+    c) What members are inherited by ExpressShipment?
+    - ExpressShipment inherits the TrackingCode property (and any accessible members of Shipment).
+
+    d) Why is inheritance better than duplicating the same code in multiple classes?
+    - Inheritance eliminates code duplication, promotes reuse, simplifies maintenance, and enables polymorphism.
+    */
+
     internal class Program
     {
-             static void Main(string[] args)
+        static void Main(string[] args)
         {
-            // assignment 4
-            // part4
-            // q8
-            int? pages = null;
 
-            Console.WriteLine("Pages: " + (pages ?? 0));
+            Console.WriteLine("Enter Delivery Center Name:");
+            string centerName = Console.ReadLine() ?? "Cairo Center";
+            DeliveryCenter center = new DeliveryCenter(centerName);
 
-            Console.WriteLine("--------------------------------");
+            Console.WriteLine();
 
-            // q9
-            string? author = null;
+            DeliveryAddress address1 = new DeliveryAddress("123 Street", "Cairo", "11511");
+            StandardShipment standard = new StandardShipment("Shipment1", "Laptop", 3, 80, address1);
 
-            Console.WriteLine("Author Length: " + author?.Length);
+            DeliveryAddress address2 = new DeliveryAddress("456 Street", "Giza", "12511");
+            ExpressShipment express = new ExpressShipment("Shipment2", "Mobile Phone", 2, 60, address2, 30);
 
-            Console.WriteLine("--------------------------------");
+            DeliveryAddress address3 = new DeliveryAddress("789 Street", "Alexandria", "21511");
+            InternationalShipment international = new InternationalShipment("Shipment3", "Television", 8, 120, address3, "Germany", 100);
 
-            // q10
-            PrintWelcomeMessage();
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
 
-            Console.WriteLine("--------------------------------");
+            Console.WriteLine();
 
-            // q11
-            PrintBookTitle("Clean Code");
+            center.PrintAllShipments();
 
-            Console.WriteLine("--------------------------------");
+            Console.WriteLine();
 
+            Console.WriteLine("Enter Tracking Code to Remove:");
+            Console.WriteLine("Shipment2");
+            center.RemoveShipment("Shipment2");
 
+            Console.WriteLine();
 
+            Console.WriteLine("==============================================");
+            Console.WriteLine("Remaining Shipments");
+            Console.WriteLine("==============================================");
 
-
-        // assignment 5 
-         Book book = new Book();
-
-        //q1
-
-            // Compile time Error
-            // Console.WriteLine(book.password);
-            // Because it is a private variable, it cannot be used outside its own class
-
-        //q2
-          Console.WriteLine(book.copiesInStock);
-
-          Console.WriteLine("----------------");  
-
-        //q3
-            book.Title = "Clean Code";
-            Console.WriteLine(book.Title);
-
-            Console.WriteLine("----------------");
-
-            
-        //q4
-            book.Genre = Genre.Science;
-            Console.WriteLine(book.Genre);
-
-            Console.WriteLine("----------------");
-
-        //q5
-            Console.WriteLine((int)Genre.Fiction);
-            Console.WriteLine((int)Genre.NonFiction);
-            Console.WriteLine((int)Genre.Science);
-
-            Console.WriteLine("----------------");
-
-
-        //q6
-            int genreNumber = 1;
-            Genre genre = (Genre)genreNumber;
-            Console.WriteLine(genre);
-
-            Console.WriteLine("----------------");
-
-        //q7
-            Genre myGenre = Genre.Fiction;
-            string genreString = myGenre.ToString();
-            Console.WriteLine(genreString);
-
-            Console.WriteLine("----------------");
-
-
-        //q8
-            string genreText = "Science";
-            Genre parsedGenre = (Genre)Enum.Parse(typeof(Genre), genreText);
-            Console.WriteLine(parsedGenre);
-
-            Console.WriteLine("----------------");
-
-        // q9
-            string invalidGenre = "Mystery";
-
-            if (Enum.TryParse(invalidGenre, out Genre result))
+            for (int i = 0; center[i] != null; i++)
             {
-                Console.WriteLine(result);
+                center[i]?.PrintShipment();
+                if (center[i + 1] != null)
+                {
+                    Console.WriteLine("----------------------------------------------");
+                }
             }
-            else
-            {
-                Console.WriteLine("Unknown genre");
-            }                
-
         }
-
-        // q10
-        static void PrintWelcomeMessage()
-        {
-            Console.WriteLine("Welcome to the Library!");
-        }
-
-        // q11
-        static void PrintBookTitle(string title)
-        {
-            Console.WriteLine("Book title: " + title);
-        }
-
-
     }
-
-
-       enum Genre
-    {
-        Fiction,
-        NonFiction,
-        Science
-    }
-
-    class Book
-    {
-        // Q1
-        private string password = "secret";
-
-        // Q2
-        internal int copiesInStock = 5;
-
-        // Q3
-        public string Title;
-
-        // Q4
-        public Genre Genre { get; set; }
-
-    }
-
 }
