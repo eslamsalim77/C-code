@@ -42,12 +42,19 @@ namespace ConsoleApp
         {
             Console.WriteLine("Express Shipment");
             Console.WriteLine();
-            Console.WriteLine("Tracking Code: " + TrackingCode);
-            Console.WriteLine("Description: " + Description);
-            Console.WriteLine("Weight: " + Weight + " KG");
-            Console.WriteLine("Delivery Fee: " + DeliveryFee + " EGP");
-            Console.WriteLine("Extra Fee: " + ExtraFee + " EGP");
-            Console.WriteLine("Estimated Cost: " + EstimatedCost + " EGP");
+            Console.WriteLine("Tracking Code  : " + TrackingCode);
+            Console.WriteLine("Extra Fee      : " + ExtraFee + " EGP");
+            Console.WriteLine("Estimated Cost : " + EstimatedCost + " EGP");
+        }
+
+        public override string GetTrackingStatus()
+        {
+            return "Shipment " + TrackingCode + " is Out for Delivery.";
+        }
+
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
         }
     }
 }

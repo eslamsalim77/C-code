@@ -118,8 +118,20 @@ namespace ConsoleApp
                 shipments[i].PrintShipment();
                 if (i < count - 1)
                 {
+                    Console.WriteLine();
                     Console.WriteLine("----------------------------------------------");
+                    Console.WriteLine();
                 }
+            }
+        }
+
+        public void PrintTrackingStatuses()
+        {
+            for (int i = 0; i < count; i++)
+            {
+                ITrackable trackable = shipments[i];
+                Console.WriteLine(trackable.GetTrackingStatus());
+                Console.WriteLine();
             }
         }
     }
