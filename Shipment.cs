@@ -89,6 +89,16 @@ namespace ConsoleApp
             }
         }
 
+        public void UpdateWeight(decimal newWeight)
+        {
+            Weight = newWeight;
+        }
+
+        public void UpdateWeight(decimal newWeight, decimal packingWeight)
+        {
+            Weight = newWeight + packingWeight;
+        }
+
         public virtual void PrintShipment()
         {
             Console.WriteLine("Tracking Code: " + TrackingCode);

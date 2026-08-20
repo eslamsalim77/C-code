@@ -20,6 +20,8 @@ namespace ConsoleApp
             }
         }
 
+        public Driver? CenterDriver { get; set; }
+
         public DeliveryCenter(string centerName)
         {
             CenterName = centerName;
@@ -105,6 +107,10 @@ namespace ConsoleApp
         {
             Console.WriteLine("==============================================");
             Console.WriteLine("Delivery Center : " + CenterName);
+            if (CenterDriver != null)
+            {
+                Console.WriteLine("Driver : " + CenterDriver.FullName);
+            }
             Console.WriteLine("==============================================");
 
             for (int i = 0; i < count; i++)

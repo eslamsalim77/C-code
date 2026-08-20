@@ -53,6 +53,11 @@ namespace ConsoleApp
             CustomsFee = customsFee;
         }
 
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("Customs Report for " + TrackingCode + " to " + DestinationCountry);
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("International Shipment");
